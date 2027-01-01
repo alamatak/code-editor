@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محرر أكواد — اكتب واعمل معاينة وارفع</title>
+<meta name="theme-color" content="#070b16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+      <div class="btext">
+        <strong>محرر أكواد</strong>
+        <span class="sub" id="projSub">مشروع جديد</span>
+      </div>
+    </div>
+    <div class="topActions">
+      <button class="btn" id="btnOpen" type="button">افتح من جهازك</button>
+      <button class="btn" id="btnZip" type="button">نزّل المشروع</button>
+      <button class="btn primary" id="btnUpload" type="button">ارفع</button>
+    </div>
+  </header>
+
+  <nav class="mobtabs" id="mobTabs" aria-label="التنقل بين الأجزاء">
+    <button class="mt on" data-pane="files" type="button">الملفات</button>
+    <button class="mt" data-pane="code" type="button">الكود</button>
+    <button class="mt" data-pane="preview" type="button">المعاينة</button>
+  </nav>
+
+  <main class="body" id="body">
+
+    <section class="pane files" id="paneFiles" aria-label="ملفات المشروع">
+      <div class="phead">
+        <span>ملفات المشروع</span>
+        <button class="mini" id="btnAdd" type="button" title="ملف جديد">+ ملف</button>
+      </div>
+      <ul class="flist" id="fileList"></ul>
+      <div class="pfoot">
+        <button class="mini ghost" id="btnOpen2" type="button">افتح من جهازك</button>
+        <button class="mini ghost" id="btnOpenFolder" type="button">افتح فولدر</button>
+        <button class="mini ghost" id="btnReset" type="button">ابدأ من جديد</button>
+      </div>
+    </section>
+
+    <section class="pane ed" id="paneCode" aria-label="محرر الكود">
+      <div class="ehead">
+        <div class="tab" id="activeTab"><span class="dot" aria-hidden="true"></span><span id="activeName">—</span><span class="lang" id="activeLang"></span></div>
+        <div class="eacts">
+          <button class="mini" id="btnSaveFile" type="button" title="نزّل الملف ده">نزّل الملف</button>
+          <button class="mini ghost" id="btnRename" type="button">غيّر الاسم</button>
+          <button class="mini danger" id="btnDelete" type="button">امسح</button>
+        </div>
+      </div>
+      <div class="codearea" id="codeArea">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="codebox">
+          <pre class="hl" id="hl" aria-hidden="true"></pre>
+          <textarea id="ta" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="كود الملف"></textarea>
+        </div>
+      </div>
+      <div class="estatus" id="estatus">جاهز</div>
+    </section>
+
+    <section class="pane pv" id="panePreview" aria-label="المعاينة">
+      <div class="phead">
+        <span>المعاينة</span>
+        <div class="pacts">
+          <button class="mini" id="btnRefresh" type="button" title="حدّث المعاينة">تحديث</button>
+          <button class="mini ghost" id="btnFull" type="button" title="المعاينة على الشاشة كلها">عرض كامل</button>
+          <button class="mini ghost" id="btnExitFull" type="button" title="رجّع التخطيط">رجوع</button>
+        </div>
+      </div>
+      <div class="pvwrap">
+        <iframe id="pv" title="معاينة الصفحة" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads"></iframe>
+        <div class="pverr" id="pvErr" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<input type="file" id="filePick" multiple hidden>
+<input type="file" id="folderPick" webkitdirectory directory multiple hidden>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">ملف جديد</h2>
+    <p class="mhint" id="mHint"></p>
+    <label class="fl">الاسم<input id="mName" type="text" autocomplete="off" spellcheck="false" dir="ltr"></label>
+    <label class="fl" id="mTypeWrap">النوع
+      <select id="mType">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="js">JavaScript</option>
+        <option value="txt">نص عادي</option>
+        <option value="json">JSON</option>
+        <option value="svg">SVG</option>
+      </select>
+    </label>
+    <div class="macts">
+      <button class="btn ghost" id="mCancel" type="button">إلغاء</button>
+      <button class="btn primary" id="mOk" type="button">تم</button>
+    </div>
+  </div>
+</div>
+
+<script src="editor.js"></script>
+</body>
+</html>
