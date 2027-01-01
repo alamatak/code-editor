@@ -23,9 +23,13 @@ icon.svg              الأيقونة
 3. زر «محرر أكواد» في التطبيق يفتح صفحة `editor/index.html` — إما كصفحة كاملة، أو جوه iframe:
 
 ```html
-<iframe id="ed" src="editor/index.html" style="width:100%;height:100%;border:0"
+<iframe id="ed" src="editor/index.html?embed=1" style="width:100%;height:100%;border:0"
         sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads"></iframe>
 ```
+
+`?embed=1` بيشيل هيدر المحرر (الاسم واللوجو) عشان مايبقاش فيه هيدرين فوق بعض.
+أزرار الشغل (افتح من جهازك / نزّل المشروع / ارفع) بتفضل في شريط رفيع فوق.
+وبديلها من الـ postMessage: `{type:'editor:embed', on:true}` أو `EditorModule.setEmbed(true)`.
 
 ## ٣) تمرير اسم الطفل (عشان زر «ارفع»)
 اسم الطفل بيتاخد من أول واحد من دول:
@@ -42,5 +46,9 @@ icon.svg              الأيقونة
 والرد `{"ok":true,"url":"..."}`. المحرر بياخد `index.html` (أو أول ملف HTML) وكل ملفات CSS،
 وبيعرض اللينك مع ملاحظة إن الصفحة بتفتح بعد حوالي ٤٠ ثانية.
 
-## ٥) التخزين
+## ٥) المشروع الافتراضي
+HTML و CSS بس (index.html + style.css) — من غير JavaScript، عشان الطفل أول حاجة يشوفها تبقى صفحة HTML.
+JavaScript مدعوم كملف عادي لو حب يضيفه.
+
+## ٦) التخزين
 كل المشروع في `localStorage` تحت المفتاح `instinct-editor-v1`، واسم الطفل تحت `instinct-editor-name`.
