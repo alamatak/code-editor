@@ -129,6 +129,11 @@ button{font-family:inherit;font-size:14px}
  padding:8px 10px;direction:ltr;text-align:left;white-space:pre-wrap;border-top:1px solid rgba(255,255,255,.2)}
 .pverr b{display:block;color:#ffb4b4;margin-bottom:4px;direction:rtl;text-align:right;font-family:var(--ui)}
 
+/* embed mode: شيل الهيدر بتاعنا وسيب أزرار الشغل بس */
+.app.embed .brand{display:none}
+.app.embed .top{justify-content:flex-start;padding:6px 10px}
+.app.embed .topActions{width:100%}
+
 /* full preview */
 .app.full .body{grid-template-columns:minmax(0,1fr)}
 .app.full .files,.app.full .ed{display:none}
