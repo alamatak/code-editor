@@ -21,9 +21,8 @@ var el = {
 
 /* ---------------- state ---------------- */
 var DEFAULT = [
-  { name: 'index.html', content: '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="utf-8">\n  <title>صفحتي</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>أهلاً يا سامح</h1>\n  <p>اكتب هنا وعدّل براحتك، والمعاينة هتتحدّث لوحدها.</p>\n  <button onclick="hello()">دوس هنا</button>\n  <script src="script.js"><\/script>\n</body>\n</html>\n' },
-  { name: 'style.css', content: 'body {\n  font-family: Tahoma, sans-serif;\n  background: #f4f7ff;\n  color: #101828;\n  padding: 24px;\n}\nh1 { color: #1d4ed8; }\nbutton {\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 10px;\n  background: #1d4ed8;\n  color: #fff;\n  cursor: pointer;\n}\n' },
-  { name: 'script.js', content: 'function hello() {\n  alert("شغال يا بطل!");\n}\n' }
+  { name: 'index.html', content: '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="utf-8">\n  <title>صفحتي</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>أهلاً يا سامح</h1>\n  <p>اكتب هنا وعدّل براحتك، والمعاينة هتتحدّث لوحدها.</p>\n  <a class="btn" href="#">دوس هنا</a>\n</body>\n</html>\n' },
+  { name: 'style.css', content: 'body {\n  font-family: Tahoma, sans-serif;\n  background: #f4f7ff;\n  color: #101828;\n  padding: 24px;\n}\nh1 { color: #1d4ed8; }\n.btn {\n  display: inline-block;\n  padding: 10px 16px;\n  border-radius: 10px;\n  background: #1d4ed8;\n  color: #fff;\n  text-decoration: none;\n}\n' }
 ];
 var state = { files: [], active: '' };
 var saveTimer = null, pvTimer = null;
@@ -504,6 +503,7 @@ window.addEventListener('message', function (ev) {
     el.pvErr.appendChild(document.createTextNode(String(d.__edErr).slice(0, 600)));
   }
   if (d.type === 'editor:name' && typeof d.name === 'string') { window.__EDITOR_NAME = d.name.trim(); }
+  if (d.type === 'editor:embed') setEmbed(d.on !== false);
 });
 
 /* ---------------- download ---------------- */
@@ -720,6 +720,12 @@ document.addEventListener('drop', function (ev) {
 
 window.addEventListener('beforeunload', function () { saveNow(); });
 
+/* ---------------- embed ---------------- */
+function setEmbed(on) {
+  el.app.classList.toggle('embed', !!on);
+  if (on && window.matchMedia('(max-width:900px)').matches) setPane('code');
+}
+
 /* ---------------- boot ---------------- */
 load();
 renderFiles();
@@ -727,12 +733,15 @@ openFile(state.active);
 previewNow();
 if (window.matchMedia('(max-width:900px)').matches) setPane('code');
 
+if (/[?&]embed=1\b/.test(location.search)) setEmbed(true);
+
 if ('serviceWorker' in navigator && window.top === window.self && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
 
 window.EditorModule = {
   highlight: highlight,
+  setEmbed: setEmbed,
   setName: function (n) { window.__EDITOR_NAME = String(n || '').trim(); },
   upload: upload,
   getFiles: function () { return state.files.map(function (f) { return { name: f.name, content: f.content }; }); }
